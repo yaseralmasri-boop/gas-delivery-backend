@@ -23,9 +23,9 @@ dependencies:
   location: ^5.0.3
   geolocator: ^13.0.1
   
-  # Firebase & Notifications
-  firebase_core: ^3.0.0
-  firebase_messaging: ^15.0.0
+  # Firebase & Notifications (التعديل هون عشان IDX)
+  firebase_core: ^3.15.1
+  firebase_messaging: ^15.2.10
   flutter_local_notifications: ^17.0.0
   
   # Storage & Utilities
@@ -36,7 +36,7 @@ dependencies:
   
   # UI Components
   badges: ^3.1.2
-  fluttertoast: ^8.2.4
+  fluttertoast: ^8.2.14
   flutter_rating_bar: ^4.0.1
   
   # Audio
@@ -63,6 +63,7 @@ flutter:
     - .env
     - assets/sounds/alert.mp3
     - assets/icon.png
+    - assets/logo.jpeg/
 
   # تعريف الخطوط
   fonts:

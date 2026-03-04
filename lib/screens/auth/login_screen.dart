@@ -89,7 +89,22 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.local_gas_station, size: 80, color: Colors.blue),
+              ClipRRect(
+                borderRadius:
+                    BorderRadius.circular(10), // لو عايز تعمل حواف ناعمة للصورة
+                child: Image.asset(
+                  'assets/logo.jpeg',
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit
+                      .cover, // عشان الصورة تملا الـ 80 بكسل من غير ما تتمط
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.local_gas_station,
+                      size: 80,
+                      color: Colors
+                          .blue), // لو الصورة محملتش يظهر الأيقونة القديمة كاحتياطي
+                ),
+              ),
               const SizedBox(height: 30),
               TextField(
                 controller: _phoneController,

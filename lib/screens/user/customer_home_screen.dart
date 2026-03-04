@@ -46,6 +46,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     });
   }
 
+  @override
+  void dispose() {
+    _mapController?.dispose();
+    super.dispose();
+  }
+
   Future<void> _checkLocationPermission() async {
     LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
@@ -116,7 +122,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             "lat": _currentPosition.latitude,
             "lng": _currentPosition.longitude,
             "paymentMethod": "CASH"
-          }));
+          })).timeout(const Duration(seconds: 15));
 
       if (!mounted) return;
       Navigator.pop(context);
@@ -157,7 +163,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
         title: Text('أهلاً ${widget.user.fullName}',
             style: const TextStyle(
                 color: Colors.black, fontWeight: FontWeight.bold)),
-        // تم التعديل هنا لحل المشكلة
         backgroundColor: Colors.white.withOpacity(0.9),
         elevation: 0,
         centerTitle: true,
